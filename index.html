@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETFORT | Your End-To-End Technology Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1628;
+    --navy-mid: #112040;
+    --navy-light: #1A2E55;
+    --teal: #00C2A8;
+    --teal-dim: #00967F;
+    --teal-glow: rgba(0,194,168,0.12);
+    --white: #F4F8FF;
+    --grey: #8A9BBE;
+    --grey-light: #C4CEDF;
+    --border: rgba(0,194,168,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(11,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--grey-light);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: var(--navy) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--teal-dim) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,194,168,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,194,168,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,194,168,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--teal);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--grey-light);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: var(--navy);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--teal-dim); transform: translateY(-1px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--grey-light);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 5%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--teal);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--grey);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 5%; }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--grey-light);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* DIVISIONS */
+  #divisions { background: var(--navy); }
+
+  .divisions-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .divisions-header .section-eyebrow { justify-content: center; }
+  .divisions-header .section-sub { margin: 0 auto; }
+
+  .division-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    padding: 1rem 1.8rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--grey);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .tab-btn:hover { color: var(--white); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .service-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--teal);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .service-card:hover { border-color: var(--teal); background: var(--navy-light); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-glow);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  .division-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 2.5rem;
+  }
+
+  .division-intro-text h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .division-intro-text p {
+    color: var(--grey-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .division-highlight {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .division-highlight h4 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .highlight-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .highlight-list li {
+    font-size: 0.875rem;
+    color: var(--grey-light);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .highlight-list li::before {
+    content: '→';
+    color: var(--teal);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* MSP TIERS */
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .tier-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .tier-card.featured {
+    border-color: var(--teal);
+    background: var(--navy-light);
+  }
+
+  .tier-badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .tier-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .tier-desc {
+    font-size: 0.82rem;
+    color: var(--grey);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .tier-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .tier-features li {
+    font-size: 0.83rem;
+    color: var(--grey-light);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tier-features li::before {
+    content: '✓';
+    color: var(--teal);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* WHY NETFORT */
+  #why {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .why-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .why-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-glow);
+    border: 1px solid var(--border);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+
+  .why-text h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .why-text p {
+    font-size: 0.85rem;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  .why-visual {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+  }
+
+  .case-study-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .case-study-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-study-loc {
+    font-size: 0.82rem;
+    color: var(--grey);
+    margin-bottom: 1.5rem;
+  }
+
+  .case-study-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cs-tag {
+    background: var(--teal-glow);
+    border: 1px solid var(--border);
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .case-study-outcome {
+    font-size: 0.875rem;
+    color: var(--grey-light);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 1.2rem;
+    font-style: italic;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--navy); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .contact-info p {
+    color: var(--grey-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--grey-light);
+  }
+
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    background: var(--teal-glow);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--grey-light);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--teal);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--teal);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    padding: 0.9rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--teal-dim); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5% 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .logo {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.83rem;
+    color: var(--grey);
+    line-height: 1.6;
+    max-width: 260px;
+  }
+
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-col ul li a {
+    font-size: 0.83rem;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--teal); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.78rem;
+    color: var(--grey);
+  }
+
+  .footer-bottom span { color: var(--teal); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .division-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .tiers-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">NET<span>FORT</span></a>
+  <ul class="nav-links">
+    <li><a href="#divisions">Services</a></li>
+    <li><a href="#why">Why NETFORT</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Nairobi's Technology Partner</div>
+    <h1>Your <em>End-To-End</em><br>Technology Partner</h1>
+    <p class="hero-sub">
+      NETFORT delivers infrastructure security, managed IT services, and enterprise hardware supply to businesses across Kenya. One partner. Every need. No gaps.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request a Site Survey</a>
+      <a href="#divisions" class="btn-ghost">Explore Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">6+</span>
+    <span class="stat-label">Divisions</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">50+</span>
+    <span class="stat-label">Clients Served</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">24/7</span>
+    <span class="stat-label">Monitoring & Support</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">Kenyan Owned</span>
+  </div>
+</div>
+
+<!-- DIVISIONS -->
+<section id="divisions">
+  <div class="divisions-header fade-in">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">Three Divisions.<br>One Trusted Partner.</h2>
+    <p class="section-sub">From perimeter security to cloud services to enterprise hardware — NETFORT covers the full spectrum of your technology needs.</p>
+  </div>
+
+  <div class="division-tabs">
+    <button class="tab-btn active" onclick="showTab('infra')">Infrastructure & Security</button>
+    <button class="tab-btn" onclick="showTab('managed')">Managed IT & Cybersecurity</button>
+    <button class="tab-btn" onclick="showTab('hardware')">Hardware Supply</button>
+  </div>
+
+  <!-- INFRASTRUCTURE TAB -->
+  <div class="tab-content active" id="tab-infra">
+    <div class="division-intro fade-in">
+      <div class="division-intro-text">
+        <h3>Infrastructure & Security</h3>
+        <p>We design, supply, install, and maintain physical security and communications infrastructure for commercial properties, estates, institutions, and industrial facilities. From perimeter control to internal cabling, we deliver systems that protect what matters and connect what counts.</p>
+      </div>
+      <div class="division-highlight">
+        <h4>Ideal For</h4>
+        <ul class="highlight-list">
+          <li>Commercial buildings and office parks</li>
+          <li>Residential estates and gated communities</li>
+          <li>Industrial and warehouse facilities</li>
+          <li>Schools, hospitals, and institutions</li>
+          <li>SACCOs, banks, and financial premises</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📹</div>
+        <div class="service-name">CCTV Systems</div>
+        <div class="service-desc">IP and analog surveillance systems with remote monitoring, night vision, and cloud storage options.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔌</div>
+        <div class="service-name">Structured Cabling</div>
+        <div class="service-desc">Cat6/Cat6A, fiber optic, and data cabling infrastructure designed for performance and longevity.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔐</div>
+        <div class="service-name">Access Control</div>
+        <div class="service-desc">Biometric, card, and PIN-based access systems for controlled entry management.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚗</div>
+        <div class="service-name">Motorised Gates</div>
+        <div class="service-desc">Automated gate systems with remote access, safety sensors, and backup power.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚧</div>
+        <div class="service-name">Gate Barriers & Bollards</div>
+        <div class="service-desc">Vehicle access control barriers and security bollards for car parks, driveways, and restricted zones.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚶</div>
+        <div class="service-name">Turnstiles</div>
+        <div class="service-desc">Pedestrian access control solutions for high-traffic entry points, integrated with access systems.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔔</div>
+        <div class="service-name">Alarm Systems</div>
+        <div class="service-desc">Intrusion detection, motion sensors, and integrated alarm monitoring for residential and commercial premises.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪪</div>
+        <div class="service-name">Visitor Management Systems</div>
+        <div class="service-desc">Digital visitor registration, badge printing, and host notification systems for professional premises.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📞</div>
+        <div class="service-name">Video Intercoms & Door Phones</div>
+        <div class="service-desc">Two-way video communication systems for secure and convenient entry management.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☎️</div>
+        <div class="service-name">IP PBX & IP Phones</div>
+        <div class="service-desc">Modern business telephone systems on Yeastar and Grandstream platforms with full VoIP integration.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANAGED IT TAB -->
+  <div class="tab-content" id="tab-managed">
+    <div class="division-intro fade-in">
+      <div class="division-intro-text">
+        <h3>Managed IT & Cybersecurity</h3>
+        <p>We act as your outsourced IT department — proactively monitoring, maintaining, and securing your technology infrastructure for a predictable monthly cost. No more waiting for things to break. We keep your business running and your data protected.</p>
+      </div>
+      <div class="division-highlight">
+        <h4>Why Outsource IT to NETFORT</h4>
+        <ul class="highlight-list">
+          <li>Predictable monthly costs — no surprise bills</li>
+          <li>Access to specialist expertise across disciplines</li>
+          <li>Reduced downtime and faster issue resolution</li>
+          <li>Improved cybersecurity posture</li>
+          <li>Scalable support as your business grows</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-grid" style="margin-bottom:3rem;">
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <div class="service-name">Help Desk Support</div>
+        <div class="service-desc">Remote and on-site technical support for users — password resets, software issues, printer problems, and more.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <div class="service-name">Network Management</div>
+        <div class="service-desc">Switches, routers, Wi-Fi, VPN, and internet connectivity monitoring and administration.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗄️</div>
+        <div class="service-name">Server Administration</div>
+        <div class="service-desc">Server monitoring, performance optimization, storage management, and virtualization support.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <div class="service-name">Microsoft 365 & Cloud Services</div>
+        <div class="service-desc">M365 management, Google Workspace administration, cloud migration, and cloud backup solutions.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💾</div>
+        <div class="service-name">Backup & Disaster Recovery</div>
+        <div class="service-desc">Automated backups, data recovery, and business continuity planning to protect your operations.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛡️</div>
+        <div class="service-name">Endpoint Security</div>
+        <div class="service-desc">Antivirus management, patch deployment, and device security across your entire workforce.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔒</div>
+        <div class="service-name">Network & Email Security</div>
+        <div class="service-desc">Firewall management, email threat protection, and network security monitoring.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔑</div>
+        <div class="service-name">Identity & Access Management</div>
+        <div class="service-desc">User provisioning, role-based access control, and multi-factor authentication implementation.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <div class="service-name">Risk Assessment & Audits</div>
+        <div class="service-desc">Comprehensive IT and cybersecurity audits with actionable remediation plans.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <div class="service-name">Security Awareness Training</div>
+        <div class="service-desc">Staff training programs to reduce human error — the leading cause of security breaches.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚨</div>
+        <div class="service-name">Incident Response</div>
+        <div class="service-desc">Rapid response to security incidents — containment, investigation, and recovery.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <div class="service-name">Business Continuity Planning</div>
+        <div class="service-desc">Strategy and documentation to keep your business operational through any disruption.</div>
+      </div>
+    </div>
+
+    <div class="section-eyebrow" style="margin-bottom:1.5rem;">Service Tiers</div>
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tier-name">Basic</div>
+        <div class="tier-desc">For small businesses needing core IT coverage and peace of mind.</div>
+        <ul class="tier-features">
+          <li>Help Desk Support</li>
+          <li>Antivirus & Endpoint Protection</li>
+          <li>System Monitoring</li>
+          <li>Software Updates & Patches</li>
+        </ul>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-name">Standard</div>
+        <div class="tier-desc">For growing businesses that need comprehensive IT management.</div>
+        <ul class="tier-features">
+          <li>Everything in Basic</li>
+          <li>Backup Management</li>
+          <li>Network Management</li>
+          <li>Microsoft 365 Support</li>
+          <li>Email Security</li>
+          <li>Monthly IT Reports</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <div class="tier-name">Premium</div>
+        <div class="tier-desc">For businesses requiring enterprise-grade IT and cybersecurity.</div>
+        <ul class="tier-features">
+          <li>Everything in Standard</li>
+          <li>Advanced Cybersecurity</li>
+          <li>Security Awareness Training</li>
+          <li>Incident Response</li>
+          <li>IT Audits & Compliance</li>
+          <li>Virtual CIO Advisory</li>
+          <li>24/7 Priority Support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HARDWARE TAB -->
+  <div class="tab-content" id="tab-hardware">
+    <div class="division-intro fade-in">
+      <div class="division-intro-text">
+        <h3>Hardware Supply</h3>
+        <p>We supply enterprise-grade networking, computing, and security hardware to businesses across Kenya. Whether you're setting up a new office, upgrading your server room, or expanding your network, we source and deliver the right equipment at competitive prices.</p>
+      </div>
+      <div class="division-highlight">
+        <h4>Why Source Hardware From NETFORT</h4>
+        <ul class="highlight-list">
+          <li>Genuine products from trusted vendors</li>
+          <li>Technical advice before you buy</li>
+          <li>Installation and configuration available</li>
+          <li>Warranty support and after-sales service</li>
+          <li>Bulk and tender supply capability</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <div class="service-name">Computers & Laptops</div>
+        <div class="service-desc">Business-grade desktops and laptops for individual users and bulk office supply.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗄️</div>
+        <div class="service-name">Servers</div>
+        <div class="service-desc">Rack and tower servers for SME and enterprise data center deployments.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <div class="service-name">Routers & Switches</div>
+        <div class="service-desc">Managed and unmanaged switches, wired and wireless routers for all network sizes.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔥</div>
+        <div class="service-name">Firewalls</div>
+        <div class="service-desc">Next-generation firewalls for perimeter security and network traffic control.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📡</div>
+        <div class="service-name">Access Points</div>
+        <div class="service-desc">Enterprise Wi-Fi access points for reliable wireless coverage across offices and campuses.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔋</div>
+        <div class="service-name">UPS Systems</div>
+        <div class="service-desc">Uninterruptible power supplies for servers, workstations, and critical infrastructure.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗂️</div>
+        <div class="service-name">Racks & Rack Accessories</div>
+        <div class="service-desc">Server racks, patch panels, cable management, PDUs, and all rack accessories.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔌</div>
+        <div class="service-name">Cables & Structured Cabling</div>
+        <div class="service-desc">Cat6, Cat6A, fiber optic cables, keystones, face plates, and cabling accessories.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧰</div>
+        <div class="service-name">Networking Accessories</div>
+        <div class="service-desc">Crimping tools, testers, SFP modules, transceivers, and all network installation accessories.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NETFORT -->
+<section id="why">
+  <div class="why-grid">
+    <div class="fade-in">
+      <div class="section-eyebrow">Why NETFORT</div>
+      <h2 class="section-title">One Partner.<br>No Gaps.</h2>
+      <p class="section-sub">Most technology providers in Kenya specialize in one area. When something falls outside their scope, you're on your own. NETFORT was built to close that gap.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <h4>End-to-end capability</h4>
+            <p>From the perimeter fence to the server room to the cloud — one team handles it all. No finger-pointing between vendors.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <h4>Nairobi-based, Kenya-focused</h4>
+            <p>We understand the local market, the infrastructure landscape, and the challenges Kenyan businesses face. We're not importing a foreign playbook.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">03</div>
+          <div class="why-text">
+            <h4>Proactive, not reactive</h4>
+            <p>We monitor, maintain, and optimize continuously. We catch problems before they cost you money or reputation.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">04</div>
+          <div class="why-text">
+            <h4>Transparent pricing</h4>
+            <p>Clear BOQs, detailed proposals, and fixed monthly contracts. No hidden costs. No surprises.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual fade-in">
+      <div class="case-study-label">Completed Project</div>
+      <div class="case-study-title">United Winners SACCO Building</div>
+      <div class="case-study-loc">📍 Umoja, Nairobi</div>
+      <div class="case-study-services">
+        <span class="cs-tag">Structured Cabling</span>
+        <span class="cs-tag">CCTV</span>
+        <span class="cs-tag">Access Control</span>
+        <span class="cs-tag">Server Room</span>
+        <span class="cs-tag">Network Integration</span>
+      </div>
+      <div class="case-study-outcome">
+        A full-building technology infrastructure deployment covering structured cabling, surveillance, access control, server room setup, and end-to-end network integration — delivered as a single turnkey project.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2>Let's Talk About<br>Your Project</h2>
+      <p>Whether you need a site survey, a detailed proposal, or just want to understand what's possible — our team is ready. Tell us what you're working with and we'll take it from there.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <span>Global Trade Centre, Westlands, Nairobi</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <span>+254 782 151 659</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <span>tindipatrick@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💬</div>
+          <a href="https://wa.me/254782151659" target="_blank" style="color:inherit;text-decoration:none;">WhatsApp: +254 782 151 659</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-in">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Kamau">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Company / Organisation</label>
+        <input type="text" placeholder="Your company name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+254 7XX XXX XXX">
+      </div>
+      <div class="form-group">
+        <label>Service of Interest</label>
+        <select>
+          <option value="" disabled selected>Select a service area</option>
+          <option>Infrastructure & Security</option>
+          <option>Managed IT & Cybersecurity</option>
+          <option>Hardware Supply</option>
+          <option>Multiple Services</option>
+          <option>Not Sure — Need a Consultation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us about your project</label>
+        <textarea placeholder="Briefly describe what you need. We'll follow up within 24 hours."></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">NET<span>FORT</span></a>
+      <p>Your End-To-End Technology Partner. Infrastructure security, managed IT, and hardware supply — all under one roof.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#divisions">Infrastructure & Security</a></li>
+        <li><a href="#divisions">Managed IT & Cybersecurity</a></li>
+        <li><a href="#divisions">Hardware Supply</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#why">Why NETFORT</a></li>
+        <li><a href="#why">Case Studies</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Location</h5>
+      <ul>
+        <li><a href="#">Global Trade Centre</a></li>
+        <li><a href="#">Westlands, Nairobi</a></li>
+        <li><a href="#">Kenya</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NETFORT. All rights reserved. <span>Your End-To-End Technology Partner.</span></p>
+    <p>Nairobi, Kenya</p>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
